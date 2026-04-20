@@ -1,0 +1,4 @@
+testuser1|1234|John Carter
+finix0625|123|Dhruv Gujar
+demo|demo123|Demo Investor
+john|1234|John Carter

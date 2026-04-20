@@ -1,0 +1,7 @@
+testuser1|AAPL|10|180.0
+finix0625|XAUUSD|2|23.0
+demo|AAPL|12|182.5
+demo|MSFT|4|398.0
+demo|KO|20|58.2
+demo|NVDIA|5|5.0
+john|TSLA|3|230.0

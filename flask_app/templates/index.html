@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="grid two-col">
+  <section class="card lift">
+    <h2>Log In</h2>
+    <p class="muted">Use existing credentials or the preloaded demo account.</p>
+    <form method="post" action="{{ url_for('login') }}" class="form-grid">
+      <label>Username<input type="text" name="username" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button type="submit">Login</button>
+    </form>
+    <div class="hint-block">
+      <strong>Demo Account</strong>
+      <p>Username: demo</p>
+      <p>Password: demo123</p>
+    </div>
+  </section>
+
+  <section class="card accent lift">
+    <h2>Create Account</h2>
+    <p class="muted">You can still create your own account anytime.</p>
+    <form method="post" action="{{ url_for('register') }}" class="form-grid">
+      <label>Full Name<input type="text" name="full_name" required></label>
+      <label>Username<input type="text" name="username" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button type="submit">Register</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

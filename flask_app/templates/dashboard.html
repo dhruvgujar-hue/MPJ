@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="stack">
+  <section class="card lift">
+    <h2>Welcome, {{ user.full_name }}</h2>
+    <p class="muted">Account: {{ user.username }}</p>
+    <div class="stats">
+      <div><span>Total Investment</span><strong>{{ '%.2f'|format(summary.investment) }}</strong></div>
+      <div><span>Current Value</span><strong>{{ '%.2f'|format(summary.value) }}</strong></div>
+      <div><span>Profit / Loss</span><strong>{{ '%.2f'|format(summary.profit_loss) }}</strong></div>
+      <div><span>Risk Level</span><strong>{{ risk.risk_level }}</strong></div>
+    </div>
+  </section>
+
+  <section class="grid two-col-tight">
+    <section class="card lift">
+      <h2>Add Stock</h2>
+      <form method="post" action="{{ url_for('add_stock') }}" class="inline-form compact">
+        <input type="text" name="symbol" placeholder="Symbol" required>
+        <input type="number" name="quantity" placeholder="Qty" min="1" required>
+        <input type="number" step="0.01" name="buy_price" placeholder="Buy Price" min="0.01" required>
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="card lift">
+      <h2>Remove Stock</h2>
+      <form method="post" action="{{ url_for('remove_stock') }}" class="inline-form remove-row">
+        <input type="text" name="symbol" placeholder="Symbol" required>
+        <button type="submit" class="secondary">Remove</button>
+      </form>
+    </section>
+  </section>
+
+  <section class="card lift">
+    <h2>Portfolio</h2>
+    <p class="muted">The table below is synced from file-based storage used by both Java console and Flask frontend.</p>
+    {% if stocks %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Qty</th>
+            <th>Buy</th>
+            <th>Current</th>
+            <th>Value</th>
+            <th>P/L</th>
+            <th>Sector</th>
+            <th>Price Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for stock in stocks %}
+          <tr>
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.quantity }}</td>
+            <td>{{ '%.2f'|format(stock.buy_price) }}</td>
+            <td>{{ '%.2f'|format(stock.current_price) }}</td>
+            <td>{{ '%.2f'|format(stock.value) }}</td>
+            <td>{{ '%.2f'|format(stock.profit_loss) }}</td>
+            <td>{{ stock.sector }}</td>
+            <td>{{ sources.get(stock.symbol, 'Mock market table') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p>No stocks in the portfolio yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card lift">
+    <h2>Risk Analysis</h2>
+    <p>{{ risk.summary }}</p>
+    <div class="stats">
+      <div><span>Diversification Score</span><strong>{{ '%.2f'|format(risk.diversification_score) }}</strong></div>
+      <div><span>Volatility Score</span><strong>{{ '%.2f'|format(risk.volatility_score) }}</strong></div>
+    </div>
+  </section>
+
+  <section class="card lift">
+    <h2>How Current Price Is Determined</h2>
+    <ul class="bullet-list">
+      <li>For known symbols like AAPL and MSFT, price comes from the internal mock market table.</li>
+      <li>For unknown symbols, price uses a deterministic fallback formula: 25 + abs(hash(symbol)) % 450.</li>
+      <li>The fallback gives stable demo values for the same symbol without requiring a live API key.</li>
+    </ul>
+  </section>
+</main>
+{% endblock %}
